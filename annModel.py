@@ -226,6 +226,25 @@ model30 = Classifier30()
 
 
 
+test_data = load_split("test25neighbors.csv", 25)
+test_loader = DataLoader(test_data, batch_size=32, shuffle=False)
+
+model = Classifier25()
+
+model_path = "annModels\\model_classifier25_bs64_lr0.001_epoch29"
+
+model.load_state_dict(torch.load(model_path, map_location="cpu"))
+model.eval()
+
+criterion = nn.CrossEntropyLoss()
+
+test_acc, test_loss = evaluate(model, test_loader, criterion)
+
+print("Test accuracy:", test_acc)
+print("Test loss:", test_loss)
+
+
+'''
 
 train_data5 = load_split("train5neighbors.csv", 5)
 train5_loader = DataLoader(train_data5, batch_size=64, shuffle=True)
@@ -258,3 +277,4 @@ valid30_loader = DataLoader(valid_data30, batch_size=64, shuffle=True)
 train_net(model30, train30_loader, valid30_loader, num_epochs=30, learning_rate=1e-3)
 model_path = get_model_name(model30.name, 64, 1e-3, 29)
 plot_training_curve(model_path, 30)
+'''

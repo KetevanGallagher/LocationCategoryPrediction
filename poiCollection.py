@@ -5,19 +5,8 @@ import numpy as np
 np.float = float
 
 
-# bbox as [west, south, east, north] 
-#split into smaller areas to process and get regions 
-originalBbox = [-80.161139, 43.286294, -78.436960, 44.516575] 
-bboxes = [] 
-for i in range(20): 
-    for j in range(20): 
-        west = -80.161139 + i* (80.161139 - 78.436960)*(1/20)  
-        east = -80.161139 + (i+1)* (80.161139 - 78.436960)*(1/20) 
-        north = 44.516575 - j* (44.516575 - 43.286294)*(1/20)  
-        south = 44.516575 - (j+1)* (44.516575 - 43.286294)*(1/20)  
-        newSlice = [west, south, east, north] 
-        bboxes.append(newSlice)
-
+# Ottawa bounding box: [west, south, east, north]
+originalBbox = [-76.40, 44.95, -75.40, 45.55]
 n = 20
 
 # get the region of each lat lon to use later
@@ -147,7 +136,7 @@ pois = {}
 # for i, bbox in enumerate(bboxes):
 #     print("bbox", i + 1, "of", len(bboxes))
 
-allOsm = OSM("gta.osm.pbf", bounding_box=originalBbox)
+allOsm = OSM("ottawa.osm.pbf", bounding_box=originalBbox)
 
 print("got file")
 
@@ -174,7 +163,7 @@ for index, poi in osmPois.iterrows():
             count+=1
 
 
-file = "pois.csv"
+file = "ottawa_pois.csv"
 f = open(file, "a")
 for id in pois:
     val = pois[id]
